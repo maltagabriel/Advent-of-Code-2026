@@ -32,6 +32,13 @@ int main (){
   });
   int produto = dados[indices[0]]*dados[indices[1]]*dados[indices[2]];
   cout << "O produto dos três valores mais presentes é: " << produto <<std::endl;
+
+  partial_sort(indices.begin(), indices.begin()+k, indices.end(), [&contagem](int a, int b){
+    return contagem[a]<contagem[b];
+  });
+  produto = dados[indices[0]]*dados[indices[1]]*dados[indices[2]];
+  cout << "O produto dos três valores menos presentes é: " << produto <<std::endl;
+
   
   return 0;
 }
