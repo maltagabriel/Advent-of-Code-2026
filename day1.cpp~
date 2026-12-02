@@ -1,0 +1,40 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
+#include <fstream>
+#include <string>
+#include <stdio.h>
+#include <stdlib.h>
+#include <bits/stdc++.h>
+
+int main (){
+  std::ifstream arquivo("day1.txt");
+
+  std::vector<int> dados;
+  std::vector<int> contagem;
+  vecotr<int> indices(dados.size());
+  
+  int posicao;
+  int valor;
+  int k=3;
+
+  iota(indices.begin(), indices.end(), 0);
+
+  while (arquivo >> valor){
+    dados.push_back(valor);
+    eai = find(dados.begin(), dados.end(), valor);
+    if (eai != dados.end()){
+      posicao = eai-vc.begin();
+      contagem[posicao] +=;
+    }
+  }
+
+  partial_sort(indices.begin(), indices.begin()+k, indices.end(),[&contagem](int a, int b){
+    return contagem[a] > contagem[b];
+  });
+  
+  cout << "O produto dos três valores mais presentes é: " << dados[indices[0]]*dados[indices[1]]*dados[indices[2]];
+  
+  return 0
+}
