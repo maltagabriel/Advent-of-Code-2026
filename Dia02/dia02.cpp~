@@ -1,0 +1,32 @@
+#include <numeric>
+#include <fstream>
+#include <iostream>
+#include <string>
+
+string troca (int posicaoMlonge, int posicaoMperto, const string caminho){
+  if (posicaoMperto < posicaoMlonge){
+    string trocada = caminho;
+    trocada[posicaoMperto] = caminho[posicaoMlonge];
+    trocada[posicaoMlonge] = caminho[posicaoMperto];
+  return trocada;
+}
+int main (){
+  using namespace std;
+  ifstream arquivo("dia02.input");
+  string caminho;
+  getline(arquivo, caminho);
+  string padrao;
+  int passos = 0;
+  int i = 0;
+  padrao = "roygbv";
+  
+  do {
+    passos++;
+    char atual = padrao[passos%6];
+    if (caminho[i] == atual){
+      i++;
+    } 
+  }while (i<caminho.size());
+  cout << "O robô precisou dar "<< passos<< " passos." <<endl;
+  
+}
